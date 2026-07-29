@@ -44,7 +44,7 @@ export default function App() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch("/data/조항데이터.json", { signal: controller.signal })
+    fetch("./data/조항데이터.json", { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`조항 데이터를 불러오지 못했습니다. (${response.status})`);
         return response.json();
@@ -135,7 +135,7 @@ export default function App() {
             {CARD_NEWS.map((image, index) => (
               <figure className="news-card" key={image.file}>
                 <img
-                  src={`/images/${image.file}`}
+                  src={`./images/${image.file}`}
                   alt={image.alt}
                   width="1080"
                   height="1080"
