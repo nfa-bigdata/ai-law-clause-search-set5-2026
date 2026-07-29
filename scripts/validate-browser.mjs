@@ -5,7 +5,7 @@ import path from "node:path";
 import process from "node:process";
 
 const chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-const baseUrl = "http://127.0.0.1:4173/";
+const baseUrl = process.env.VALIDATION_URL ?? "http://127.0.0.1:4173/";
 const chrome = spawn(
   chromePath,
   [
